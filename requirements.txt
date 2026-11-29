@@ -1,0 +1,4 @@
+# Deux dépendances, et c'est tout : la couche de vérification tient sur la
+# bibliothèque standard (sqlite3, hashlib, hmac, ast, csv, statistics).
+pyyaml>=6.0
+pytest>=7.0

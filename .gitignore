@@ -1,0 +1,16 @@
+# Le registre et tout ce qui est produit à l'exécution.
+data/
+
+# ⛔ La clé HMAC du certificat : un secret local, jamais versionné.
+*.key
+secret.key
+
+# Rien d'autre ne doit entrer : pas de .env, pas de secrets.
+.env
+.env.*
+*.pem
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/

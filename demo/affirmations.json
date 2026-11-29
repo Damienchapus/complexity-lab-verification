@@ -1,0 +1,58 @@
+[
+  {
+    "id": "chaine_intacte",
+    "texte": "Le registre est une chaîne de hachage intacte",
+    "valeur": 1,
+    "tolerance": 0,
+    "recalcul": "chaine:ok",
+    "source": "README.md § Vérifier l'intégrité"
+  },
+  {
+    "id": "sujets_demo",
+    "texte": "Le jeu de démonstration porte sur 24 sujets distincts",
+    "valeur": 24,
+    "tolerance": 0,
+    "recalcul": "calcul:demo:sujets",
+    "source": "demo/RAPPORT-DEMO.md § le jeu"
+  },
+  {
+    "id": "lignes_demo",
+    "texte": "Le jeu de démonstration compte 144 lignes de mesure (6 par sujet)",
+    "valeur": 144,
+    "tolerance": 0,
+    "recalcul": "calcul:demo:lignes_brutes",
+    "source": "demo/RAPPORT-DEMO.md § le jeu"
+  },
+  {
+    "id": "ecart_moyen_demo",
+    "texte": "methode_a dépasse le témoin de 1,85 point en moyenne, par sujet",
+    "valeur": 1.854,
+    "tolerance": 0.001,
+    "recalcul": "calcul:demo:ecart_moyen",
+    "source": "demo/RAPPORT-DEMO.md § le résultat"
+  },
+  {
+    "id": "temoin_melange_demo",
+    "texte": "Le même calcul sur étiquettes mélangées rend -0,34 point : la mesure ne fabrique pas d'écart à partir de rien",
+    "valeur": -0.337,
+    "tolerance": 0.001,
+    "recalcul": "calcul:demo:temoin_melange",
+    "source": "demo/RAPPORT-DEMO.md § le témoin"
+  },
+  {
+    "id": "jeu_refabricable_demo",
+    "texte": "Le jeu de démonstration est l'unique produit de sa graine publiée (20261128)",
+    "valeur": 1,
+    "tolerance": 0,
+    "recalcul": "calcul:demo:refabricable",
+    "source": "demo/RAPPORT-DEMO.md § refabrication"
+  },
+  {
+    "id": "tests_qui_passent",
+    "texte": "Les tests du paquet passent",
+    "valeur": 27,
+    "tolerance": 0,
+    "recalcul": "tests:pytest",
+    "source": "README.md § installation"
+  }
+]

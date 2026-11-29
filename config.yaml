@@ -1,0 +1,28 @@
+# Configuration de la couche de vérification.
+# Les chemins relatifs sont résolus par rapport au dossier de ce fichier.
+
+chemins:
+  data: data
+  base: data/registre.db          # le registre SQLite + sa chaîne SHA-256
+  exports: data/exports           # certificats d'intégrité
+  rapports: data/rapports         # journaux de contrôle, dossiers de réfutation
+  # ⛔ Clé HMAC locale, créée au premier certificat. Elle ne se publie pas, ne se
+  # versionne pas, et ne prouve rien de plus que « ce certificat vient de cette
+  # installation ».
+  cle_secrete: data/secret.key
+
+verification:
+  # Le fichier déclaratif : chaque chiffre publié, avec la recette qui le refait.
+  affirmations: demo/affirmations.json
+  # Les résultats soumis aux sept objections du kit de réfutation.
+  resultats: demo/resultats.json
+  journal: data/rapports/journal-verite.jsonl
+  # Les documents VIVANTS : leurs chiffres doivent rester recalculables.
+  documents_vivants:
+    - README.md
+    - demo/RAPPORT-DEMO.md
+  # Les documents DATÉS : des instantanés. Ils doivent porter un en-tête
+  # « ARCHIVE DATÉE » disant ce qui les a remplacés, pas des recettes.
+  documents_dates: []
+  recettes: recettes
+  tests: tests

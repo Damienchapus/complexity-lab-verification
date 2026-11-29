@@ -1,0 +1,29 @@
+{
+  "ecart_moyen_demo": {
+    "attendu": 2.0,
+    "tolerance": 0.5,
+    "sens": "deux-cotes",
+    "recette": "calcul:demo:ecart_moyen",
+    "comment": "le fabricant du jeu ajoute 2,0 point à methode_a ; j'attends donc 2,0 à 0,5 près, l'écart restant venant du bruit et des 24 sujets"
+  },
+  "temoin_melange_demo": {
+    "attendu": 0.0,
+    "tolerance": 0.8,
+    "sens": "max",
+    "recette": "calcul:demo:temoin_melange",
+    "comment": "GARDE-FOU à UN SEUL CÔTÉ : le témoin ne doit pas GAGNER. S'il tombe nettement en dessous de zéro, il a réussi son travail — une tolérance à deux côtés le ferait échouer pour avoir trop bien marché"
+  },
+  "sujets_demo": {
+    "attendu": 24,
+    "tolerance": 0,
+    "sens": "deux-cotes",
+    "recette": "calcul:demo:sujets",
+    "comment": "VERROU : l'unité statistique annoncée. Si elle bouge, les deux grandeurs au-dessus ne parlent plus du même jeu"
+  },
+  "grandeur_sans_recette_demo": {
+    "attendu": 1.0,
+    "tolerance": 0.1,
+    "sens": "min",
+    "comment": "DÉLIBÉRÉMENT sans recette : elle montre qu'un verdict se rend PARTIEL et le dit, au lieu de compter une grandeur jamais mesurée comme tenue"
+  }
+}

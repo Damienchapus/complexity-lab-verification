@@ -1,0 +1,17 @@
+{
+  "ecart_demo": {
+    "titre": "methode_a dépasse le témoin d'environ 1,85 point (JEU FABRIQUÉ)",
+    "portee": "sur le jeu de démonstration de ce paquet, 24 sujets fabriqués par une graine publiée, 3 réglages par sujet. ⚠️ Ces données n'ont AUCUN rapport avec un phénomène réel : l'écart y est écrit en dur dans le fabricant",
+    "ne_revendique_pas": "absolument rien sur le monde. Ce résultat n'existe que pour montrer ce que le kit de réfutation fait d'un résultat : il serait malhonnête de le lire autrement",
+    "principal": "ecart_moyen_demo",
+    "replications": [],
+    "refutations": [],
+    "multiplicite": "sans objet : une seule grandeur est testée, aucune sélection parmi plusieurs",
+    "preenregistrement": 1,
+    "donnees": "demo/mesures-brutes.csv",
+    "donnees_externes": false,
+    "recette_refabrication": "calcul:demo:refabricable",
+    "sujets": "sujets (moyenne par sujet, jamais par ligne de mesure)",
+    "reference_pratique": "le témoin à étiquettes mélangées, qui ne suppose rien"
+  }
+}
