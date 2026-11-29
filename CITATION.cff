@@ -32,5 +32,8 @@ keywords:
   - timestamping
   - research integrity
 license: Apache-2.0
+doi: '10.5281/zenodo.24660586'
+# Titulaire des droits : Horizon Builder (Damien Chapus EI) — voir NOTICE.
+# L'association Complexity Lab mene la recherche ; elle ne detient pas la technologie.
 version: 1.0.0
-date-released: '2026-11-28'
+date-released: '2026-11-29'

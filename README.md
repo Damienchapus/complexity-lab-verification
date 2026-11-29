@@ -15,7 +15,7 @@ des prédictions, et le kit de réfutation. Il ne contient **aucune donnée
 scientifique** et **aucun domaine applicatif** : seulement la machinerie, et un
 jeu de démonstration fabriqué pour qu'elle tourne chez vous en une minute.
 
-Licence : Apache 2.0 ([`LICENSE`](LICENSE)).
+Licence : Apache 2.0 ([`LICENSE`](LICENSE)) · droits détenus par **Horizon Builder** ([`NOTICE`](NOTICE)) · recherche menée par l'association **Complexity Lab**.
 
 **Pour aller droit au but :** [les cinq mécanismes](#les-cinq-mécanismes-et-ce-que-chacun-empêche)
 · [installation](#installation) · [les trois commandes](#les-trois-commandes-de-démonstration)
