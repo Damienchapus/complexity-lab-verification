@@ -1,5 +1,12 @@
 # AUDIT AVANT PUBLICATION
 
+> ⚠️ **Document historique, conservé tel quel.** Il a été écrit *avant* la
+> décision de publier, et sa phrase « rien n'a été publié » n'est plus vraie :
+> le dépôt a été rendu public le **28 novembre 2026**. Rien n'a été retiré ni
+> réécrit — un rapport de contrôle que l'on corrige après coup ne vaut plus
+> rien. Il est gardé ici parce qu'il dit ce qui a été vérifié avant publication,
+> et ce qui ne l'a pas été.
+
 *Contrôle effectué le 28/11/2026 · rien n'a été publié, poussé, ni envoyé.*
 
 > Ce document est le rapport de contrôle du paquet

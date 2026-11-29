@@ -1,0 +1,66 @@
+name: tests
+
+# Les 27 tests tournent à chaque poussée et chaque semaine, sur trois versions
+# de Python. Le badge du README reflète ce résultat : un dépôt qui affirme que
+# ses chiffres se recalculent doit le prouver en public, pas sur la machine de
+# son auteur.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'   # lundi 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lancer la suite de tests
+        run: python -m pytest tests -q
+
+  demonstration:
+    # Les trois commandes de démonstration du README doivent tourner, sinon le
+    # README ment. Aucun accès réseau : l'ancrage Bitcoin n'est pas appelé.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install -r requirements.txt
+
+      - name: Chien de garde — re-dériver les chiffres publiés
+        run: python outils/chien_de_garde.py
+
+      - name: Pré-enregistrement — état du registre scellé
+        run: python outils/preenregistrer.py --etat
+
+      - name: Kit de réfutation — les sept objections
+        run: python outils/refutation.py
+
+      - name: Intégrité de la chaîne
+        run: python verify_chain.py --certificat

@@ -1,0 +1,61 @@
+name: "Un chiffre est faux / A figure is wrong"
+description: "Le contrôle a laissé passer un écart, ou un chiffre publié ne se recalcule pas."
+title: "[Chiffre faux] "
+labels: ["chiffre-faux", "priorité"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **C'est le ticket le plus utile de ce dépôt.** Un vérificateur qui n'est
+        jamais pris en défaut n'a jamais été éprouvé — merci d'avoir cherché.
+
+        *This is the most valuable issue type here. Answer in English if you prefer.*
+
+  - type: input
+    id: affirmation
+    attributes:
+      label: Quelle affirmation / Which claim
+      description: "Son identifiant dans `demo/affirmations.json`, ou la phrase publiée."
+    validations:
+      required: true
+
+  - type: textarea
+    id: commande
+    attributes:
+      label: La commande lancée / The command you ran
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce que vous attendiez / Expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: obtenu
+    attributes:
+      label: Ce que vous avez obtenu / Got
+      description: "Collez la sortie telle quelle."
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Version de Python et système / Python version and OS
+      placeholder: "3.12.4 — Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: controles
+    attributes:
+      label: Avant d'envoyer
+      options:
+        - label: "`python -m pytest tests -q` a été lancé et son résultat est indiqué ci-dessus s'il échoue."
+        - label: "Le ticket ne contient aucune clé, aucun jeton, aucun mot de passe."
+          required: true

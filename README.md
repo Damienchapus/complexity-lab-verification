@@ -1,4 +1,9 @@
-# La couche de vérification
+# La couche de vérification — Complexity Lab
+
+[![tests](https://github.com/Damienchapus/complexity-lab-verification/actions/workflows/tests.yml/badge.svg)](https://github.com/Damienchapus/complexity-lab-verification/actions/workflows/tests.yml)
+[![licence Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--9000--0408-a6ce39.svg)](https://orcid.org/0009-0007-9000-0408)
 
 **Un travail de recherche dont on peut demander, en une commande, s'il est
 encore vrai — et qui répond en refaisant tous ses calculs.**
@@ -10,7 +15,13 @@ des prédictions, et le kit de réfutation. Il ne contient **aucune donnée
 scientifique** et **aucun domaine applicatif** : seulement la machinerie, et un
 jeu de démonstration fabriqué pour qu'elle tourne chez vous en une minute.
 
-Licence : Apache 2.0 (`LICENSE`).
+Licence : Apache 2.0 ([`LICENSE`](LICENSE)).
+
+**Pour aller droit au but :** [les cinq mécanismes](#les-cinq-mécanismes-et-ce-que-chacun-empêche)
+· [installation](#installation) · [les trois commandes](#les-trois-commandes-de-démonstration)
+· [architecture détaillée](docs/ARCHITECTURE.md)
+· [ce que le paquet ne contient pas](#-ce-que-ce-paquet-ne-contient-pas-et-pourquoi)
+· [English](#in-english--the-verification-layer)
 
 ---
 
@@ -179,6 +190,73 @@ volontairement :
 
 📏 *Un vérificateur qui prétend tout vérifier fabrique la confiance qu'il
 devrait mesurer.*
+
+---
+
+## Ce qu'il y a dans le dépôt
+
+```
+core/                 la machinerie
+  ledger.py             le registre et sa chaîne SHA-256
+  provenance.py         l'empreinte syntaxique et ciblée du code
+  config.py             lecture de config.yaml
+outils/               les cinq gestes
+  chien_de_garde.py     re-dérive tous les chiffres publiés
+  preenregistrer.py     scelle une prédiction avant le calcul
+  refutation.py         les sept objections, vérifiées
+  anteriorite.py        scelle un document, et dit ce que cela ne prouve pas
+  ancrer_bitcoin.py     OpenTimestamps — le seul fichier qui sorte sur le réseau
+recettes/demo.py      cinq recettes de recalcul, à copier pour écrire les vôtres
+tests/                27 tests, moins d'une seconde, sans réseau
+demo/                 un jeu FABRIQUÉ — ne décrit rien de réel
+docs/
+  ARCHITECTURE.md       ce que fait chaque module, et quel défaut il empêche
+  AUDIT-AVANT-PUBLICATION.md   le contrôle mené avant d'ouvrir le dépôt
+verify_chain.py       verdict INTACTE / CASSÉE + certificat HMAC
+config.yaml           chemins et tolérances
+```
+
+`data/` est créé au premier lancement et n'est pas versionné : c'est le registre
+de *votre* installation.
+
+## Participer
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — la contribution la plus précieuse est
+  un **démenti** : montrer qu'un chiffre publié ici est faux.
+- [`SECURITY.md`](SECURITY.md) — une faille, ici, c'est **un contrôle qui ment**.
+- [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — on attaque les affirmations,
+  jamais les personnes.
+- [`CHANGELOG.md`](CHANGELOG.md) — ce qui a changé, et quand.
+
+## Citer ce travail
+
+Le dépôt porte un fichier [`CITATION.cff`](CITATION.cff) ; GitHub en propose la
+citation formatée via le bouton **« Cite this repository »**.
+
+> Chapus, D. (2026). *Complexity Lab verification layer: preregistration,
+> hash-chained ledger, watchdog and Bitcoin anchoring* (version 1.0.0)
+> [Logiciel]. https://github.com/Damienchapus/complexity-lab-verification
+
+## Complexity Lab
+
+Association loi 1901 déclarée en préfecture des Alpes-Maritimes le
+**28 novembre 2026**, sans but lucratif et **sans activité de soin**. Elle mène
+des recherches en biologie computationnelle — actuellement la comparaison de
+méthodes d'ordonnancement de cibles candidates pour les vaccins thérapeutiques
+contre le cancer, sur cinq cohortes publiques de patients.
+
+Ce dépôt ne contient **pas** cette recherche : il contient la couche qui permet
+d'en vérifier les chiffres sans faire confiance à son auteur.
+
+- Les travaux, le registre scellé et les démentis publiés : **https://complexity-lab.org**
+- L'auteur : [ORCID 0009-0007-9000-0408](https://orcid.org/0009-0007-9000-0408)
+- Contact : **contact@complexity-lab.org**
+
+> Ce travail est conduit par une personne qui n'est pas biologiste et le dit, en
+> collaboration avec un modèle de langage dont chaque sortie est retenue ou
+> écartée par une mesure. C'est précisément pourquoi le dispositif de ce dépôt
+> existe : n'ayant pas l'intuition du domaine, il n'y avait à quoi se fier que
+> ce qui se réfute et se recalcule.
 
 ---
 

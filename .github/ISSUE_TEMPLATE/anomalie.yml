@@ -1,0 +1,41 @@
+name: "Anomalie / Bug"
+description: "Une commande échoue, se comporte autrement que la documentation, ou plante."
+title: "[Anomalie] "
+labels: ["anomalie"]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce qui se passe / What happens
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: Comment le reproduire / How to reproduce
+      description: "Les commandes, dans l'ordre, depuis un dépôt fraîchement cloné."
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: sortie
+    attributes:
+      label: Sortie complète / Full output
+      render: text
+
+  - type: input
+    id: python
+    attributes:
+      label: Version de Python et système / Python version and OS
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: controles
+    attributes:
+      label: Avant d'envoyer
+      options:
+        - label: "Le ticket ne contient aucune clé, aucun jeton, aucun mot de passe."
+          required: true

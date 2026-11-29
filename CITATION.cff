@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: >-
+  Complexity Lab verification layer: preregistration, hash-chained
+  ledger, watchdog and Bitcoin anchoring
+message: >-
+  If you use this software, or reuse its method, please cite it using
+  the metadata below.
+type: software
+authors:
+  - given-names: Damien
+    family-names: Chapus
+    orcid: 'https://orcid.org/0009-0007-9000-0408'
+    email: contact@complexity-lab.org
+    affiliation: Complexity Lab
+repository-code: 'https://github.com/Damienchapus/complexity-lab-verification'
+url: 'https://complexity-lab.org'
+abstract: >-
+  The verifiability layer extracted from a research laboratory: a
+  declarative ledger of recomputable claims backed by a SHA-256 hash
+  chain, a watchdog that re-derives every published figure from the raw
+  data, sealed preregistration of predictions whose verdict cannot be
+  written before the measurement, a targeted syntactic provenance
+  fingerprint, and a refutation kit that runs a check for each of seven
+  objections, the seventh being declared unanswerable. It contains no
+  scientific data and no application domain: only the machinery, plus a
+  fabricated demonstration set.
+keywords:
+  - preregistration
+  - reproducible research
+  - hash chain
+  - provenance
+  - timestamping
+  - research integrity
+license: Apache-2.0
+version: 1.0.0
+date-released: '2026-11-28'

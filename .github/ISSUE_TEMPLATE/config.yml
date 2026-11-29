@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Faille de sécurité
+    url: https://github.com/Damienchapus/complexity-lab-verification/blob/main/SECURITY.md
+    about: "Ne pas ouvrir de ticket public — écrire à contact@complexity-lab.org."
+  - name: Le laboratoire et ses résultats
+    url: https://complexity-lab.org
+    about: "Le registre scellé, les démentis publiés, et la commande qui recalcule chaque chiffre."
