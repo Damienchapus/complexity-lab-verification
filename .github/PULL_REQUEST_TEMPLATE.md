@@ -1,22 +1,22 @@
-## Ce que cette demande change
+## What this pull request changes
 
-<!-- Une phrase. Le détail vient après. -->
+<!-- One sentence. The detail comes after. -->
 
-## Pourquoi
+## Why
 
-<!-- Le défaut constaté, ou le manque. Si c'est un démenti d'un chiffre publié,
-     dites lequel et joignez la commande qui le montre. -->
+<!-- The defect observed, or what was missing. If it is a refutation of a
+     published figure, say which one and attach the command that shows it. -->
 
-## Contrôles
+## Checks
 
-- [ ] `python -m pytest tests -q` — les 27 tests passent
-- [ ] `python outils/chien_de_garde.py` — aucun écart signalé
-- [ ] Aucune dépendance ajoutée (ou : la raison est expliquée ci-dessus)
-- [ ] Aucun secret, aucune clé, aucun jeton, aucun chemin absolu personnel
-- [ ] Les règles de `CONTRIBUTING.md` sont respectées — en particulier :
-      une recette recalcule depuis les données brutes, et rend `None` plutôt
-      que zéro quand il n'y a rien à mesurer
+- [ ] `python -m pytest tests -q` — the 27 tests pass
+- [ ] `python outils/chien_de_garde.py` — no discrepancy reported
+- [ ] No dependency added (or: the reason is explained above)
+- [ ] No secret, no key, no token, no personal absolute path
+- [ ] The rules in `CONTRIBUTING.md` are respected — in particular: a recipe
+      recomputes from the raw data, and returns `None` rather than zero when
+      there is nothing to measure
 
-## Ce que cela ne fait pas
+## What this does not do
 
-<!-- Ce que la demande laisse ouvert, pour que personne ne le découvre plus tard. -->
+<!-- What the change leaves open, so that nobody discovers it later. -->

@@ -1,92 +1,77 @@
-# Contribuer
+# Contributing
 
-*Contributing — an English summary follows the French text.*
+> 🔬 The laboratory, online: **[complexity-lab.org](https://complexity-lab.org)**
 
-Merci de l'intérêt. Ce dépôt est petit et volontairement austère : il sert à
-rendre un travail de recherche vérifiable par un tiers. Les contributions les
-plus utiles ne sont donc pas les fonctionnalités, mais les **démentis**.
+Thank you for the interest. This repository is small and deliberately austere:
+it exists to make a piece of research checkable by someone who does not trust
+its author. The most useful contributions are therefore not features, but
+**refutations**.
 
-## La contribution la plus précieuse : montrer qu'un chiffre est faux
+## The most valuable contribution: showing that a figure is wrong
 
-Si vous faites tourner le chien de garde et qu'il laisse passer un écart, ou si
-vous trouvez une recette qui relit un résumé au lieu de refaire le calcul,
-ouvrez un ticket **« Un chiffre est faux »**. C'est le cœur du dispositif : un
-vérificateur qui n'est jamais pris en défaut n'a jamais été éprouvé.
+If you run the watchdog and it lets a discrepancy through, or if you find a
+recipe that re-reads a summary instead of redoing the computation, open an issue
+of type **"A figure is wrong"**. That is the heart of the device: a verifier
+that is never caught out has never been tested.
 
-Dites ce que vous avez lancé, ce que vous attendiez, ce que vous avez obtenu, et
-votre version de Python. Un exemple reproductible vaut mieux qu'une description.
+Say what you ran, what you expected, what you got, and your Python version. A
+reproducible example beats a description.
 
-## Avant d'ouvrir une demande de fusion
+## Before opening a pull request
 
 ```bash
 pip install -r requirements.txt
-python -m pytest tests -q        # 27 tests doivent passer
-python outils/chien_de_garde.py  # aucun écart signalé
+python -m pytest tests -q        # 27 tests must pass
+python outils/chien_de_garde.py  # no discrepancy reported
 ```
 
-L'intégration continue relance ces deux commandes sur Python 3.11, 3.12 et 3.13,
-plus les trois commandes de démonstration du README.
+Continuous integration re-runs both commands on Python 3.11, 3.12 and 3.13, plus
+the three demonstration commands from the README.
 
-## Les règles qui portent le dispositif
+## The rules that carry the device
 
-Elles ne sont pas des préférences de style : chacune vient d'un défaut qui a
-réellement été commis, et les tests les font respecter.
+They are not style preferences: each one comes from a defect that was actually
+committed, and the tests enforce them.
 
-1. **Une recette refait le calcul depuis les données brutes.** Elle ne relit
-   jamais un résumé déjà écrit, sinon elle vérifie que la copie est fidèle à la
-   copie.
-2. **Une recette qui n'a rien à mesurer rend `None`, jamais zéro.** Zéro est une
-   valeur plausible pour un compte : une recette cassée qui rend zéro se publie
-   comme une mesure.
-3. **Un verdict ne s'écrit pas avant la mesure.** Le pré-enregistrement entre
-   dans la chaîne d'abord ; le vérificateur refuse de sceller un verdict vide.
-4. **Aucun chiffre sans sa recette.** Un chiffre sans recette est compté comme
-   dette et affiché comme tel, jamais effacé.
-5. **Écriture atomique.** On écrit à côté, puis on remplace (`os.replace`). On
-   n'ouvre jamais un fichier en écriture avant un calcul qui peut échouer.
-6. **Aucun secret, jamais.** Pas de clé d'API, pas de jeton, pas de `.env`. La
-   seule clé du dispositif est générée localement et exclue par `.gitignore`.
-   Si vous en découvrez une dans l'historique, voir [SECURITY.md](SECURITY.md).
+1. **A recipe redoes the computation from the raw data.** It never re-reads a
+   summary that has already been written, otherwise it is checking that a copy is
+   faithful to a copy.
+2. **A recipe with nothing to measure returns `None`, never zero.** Zero is a
+   plausible value for a count: a broken recipe that returns zero gets published
+   as a measurement.
+3. **A verdict is not written before the measurement.** The pre-registration
+   enters the chain first; the verifier refuses to seal an empty verdict.
+4. **No figure without its recipe.** A figure with no recipe is counted as debt
+   and displayed as such, never deleted.
+5. **Atomic writes.** Write beside, then replace (`os.replace`). Never open a
+   file for writing ahead of a computation that can fail.
+6. **No secrets, ever.** No API key, no token, no `.env`. The only key in the
+   device is generated locally and excluded by `.gitignore`. If you discover one
+   in the history, see [SECURITY.md](SECURITY.md).
 
-## Ce qui sera refusé
+## What will be declined
 
-- Une dépendance supplémentaire, sauf argument décisif. Le paquet tient sur la
-  bibliothèque standard, `pyyaml` et `pytest` : c'est ce qui le rend auditable.
-- Un serveur, une interface web, une base de données externe. Cette couche se
-  lit en ligne de commande, et c'est ce qui la rend vérifiable par un tiers.
-- Un appel réseau. `outils/ancrer_bitcoin.py` est le seul fichier qui sort, il
-  n'envoie que 32 octets de hachage, et il ne part jamais seul.
-- Une affirmation que le paquet ne peut pas tenir. Le README dit explicitement
-  ce que le dispositif ne prouve pas ; cette liste ne doit pas rétrécir sans
-  preuve.
+- An extra dependency, barring a decisive argument. The package stands on the
+  standard library, `pyyaml` and `pytest`: that is what makes it auditable.
+- A server, a web interface, an external database. This layer is read from the
+  command line, and that is what makes it verifiable by a third party.
+- A network call. `outils/ancrer_bitcoin.py` is the only file that reaches out,
+  it sends only 32 bytes of hash, and it never goes out on its own.
+- A claim the package cannot keep. The README states explicitly what the device
+  does not prove; that list must not shrink without evidence.
 
-## Langue
+## Language
 
-Le code et la documentation sont en français, avec un résumé anglais dans le
-README. Un ticket ou une demande de fusion en anglais est parfaitement
-bienvenu — répondez simplement dans la langue qui vous est naturelle.
+The documents are in English, because a research repository is read in English.
+**Identifiers and in-code comments are in French**, as is the laboratory that
+produced them (`chien_de_garde` = watchdog, `preenregistrer` = preregister,
+`recettes` = recipes). Renaming them would move the syntactic provenance
+fingerprints that are already sealed in the chain, so they stay.
+
+Issues and pull requests in either language are welcome — answer in whichever
+comes naturally to you.
 
 ## Licence
 
-En contribuant, vous acceptez que votre contribution soit publiée sous la
-licence Apache 2.0 du dépôt.
-
----
-
-## In English
-
-This repository is small on purpose: it exists to make a research result
-checkable by someone who does not trust its author. The most valuable
-contribution is therefore **a refutation**, not a feature.
-
-If the watchdog misses a discrepancy, or a recipe re-reads a summary instead of
-recomputing from raw data, open an issue of type **"A figure is wrong"**. State
-what you ran, what you expected, what you got, and your Python version.
-
-Before a pull request: `python -m pytest tests -q` (27 tests) and
-`python outils/chien_de_garde.py` (no discrepancy). CI runs both on Python 3.11,
-3.12 and 3.13, plus the three demonstration commands from the README.
-
-The six rules listed above are enforced by tests, not by preference. New
-dependencies, servers, web interfaces and network calls will be declined.
-Issues and pull requests in English are welcome.
+By contributing, you agree that your contribution is published under the
+repository's Apache 2.0 licence.

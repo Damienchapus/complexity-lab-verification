@@ -1,75 +1,54 @@
-# Signaler une faille
+# Reporting a vulnerability
 
-*Reporting a vulnerability — English summary at the bottom.*
+> 🔬 The laboratory, online: **[complexity-lab.org](https://complexity-lab.org)**
 
-## Où écrire
+## Where to write
 
-**contact@complexity-lab.org** — merci de ne pas ouvrir de ticket public pour
-une faille exploitable.
+**contact@complexity-lab.org** — please do not open a public issue for an
+exploitable flaw.
 
-Réponse sous **7 jours**. Si vous n'avez rien reçu passé ce délai, relancez :
-ce dépôt est tenu par une association, pas par une équipe d'astreinte.
+Reply within **7 days**. If you have heard nothing after that, write again: this
+repository is held by a non-profit association, not by an on-call team.
 
-## Ce qui compte comme faille ici
+## What counts as a vulnerability here
 
-Ce paquet n'est ni un service, ni un serveur : il n'expose aucun port, ne lit
-aucune entrée distante et ne détient aucune donnée d'autrui. Les failles qui
-nous intéressent sont donc d'un autre ordre.
+This package is neither a service nor a server: it exposes no port, reads no
+remote input and holds nobody else's data. The flaws we care about are therefore
+of another kind.
 
-**Grave — un contrôle qui ment :**
+**Serious — a check that lies:**
 
-- une façon de modifier un maillon de la chaîne sans que `verify_chain.py` la
-  déclare CASSÉE ;
-- une façon de faire passer le chien de garde sur un chiffre faux ;
-- une façon d'antidater un pré-enregistrement, ou d'écrire un verdict avant la
-  mesure qu'il juge ;
-- une recette qui relit un résumé au lieu de recalculer, et qui passe les tests.
+- a way to alter a link in the chain without `verify_chain.py` declaring it
+  BROKEN;
+- a way to get a wrong figure past the watchdog;
+- a way to backdate a pre-registration, or to write a verdict before the
+  measurement it judges;
+- a recipe that re-reads a summary instead of recomputing, and still passes the
+  tests.
 
-**Grave aussi :**
+**Also serious:**
 
-- une exécution de code arbitraire déclenchée par un fichier `affirmations.json`
-  ou une recette, au-delà de ce que l'utilisateur a lui-même écrit ;
-- un secret présent dans le dépôt ou dans son historique.
+- arbitrary code execution triggered by an `affirmations.json` file or a recipe,
+  beyond what the user wrote themselves;
+- a secret present in the repository or in its history.
 
-**Hors périmètre :**
+**Out of scope:**
 
-- le fait qu'un scellé local ne prouve pas l'antériorité face à un tiers — ce
-  n'est pas une faille, c'est écrit dans le README et c'est la raison d'être de
-  l'ancrage extérieur ;
-- la clé `data/secret.key` : elle est locale, générée au premier certificat, et
-  n'authentifie rien d'autre que « ce certificat vient de cette installation » ;
-- le fait que le jeu de `demo/` décrive un effet écrit en dur dans son propre
-  fabricant : c'est délibéré, et le README le dit.
+- the fact that a local seal does not prove priority against a third party — that
+  is not a flaw, it is written in the README and it is the whole reason the
+  external anchor exists;
+- the `data/secret.key` key: it is local, generated on the first certificate, and
+  authenticates nothing beyond "this certificate comes from this installation";
+- the fact that the `demo/` dataset describes an effect hard-coded in its own
+  generator: that is deliberate, and the README says so.
 
-## Si vous trouvez un secret dans l'historique
+## If you find a secret in the history
 
-Écrivez-nous **avant** d'en publier la valeur, même partielle. La clé sera
-révoquée et remplacée, puis le signalement sera rendu public une fois la
-révocation faite.
+Write to us **before** publishing its value, even partially. The key will be
+revoked and replaced, and the report will then be made public once the revocation
+is done.
 
-## Versions suivies
+## Supported versions
 
-La branche `main` uniquement. Il n'y a pas de rétroportage : le dépôt est petit
-et se met à jour en entier.
-
----
-
-## In English
-
-Write to **contact@complexity-lab.org**; please do not open a public issue for
-an exploitable flaw. Expect a reply within 7 days.
-
-This package is not a service: no port, no remote input, no third-party data.
-What counts as a vulnerability here is **a check that lies** — a way to alter a
-link in the chain without `verify_chain.py` reporting BROKEN, to get a wrong
-figure past the watchdog, to backdate a preregistration or write a verdict
-before the measurement it judges, or a recipe that re-reads a summary instead of
-recomputing and still passes the tests. Arbitrary code execution triggered by a
-claims file, and any secret in the repository or its history, also count.
-
-Out of scope: the fact that a local seal proves integrity and not priority
-(documented, and the reason the external anchor exists), the locally generated
-`data/secret.key`, and the hard-coded effect in the demo generator.
-
-If you find a secret in the history, contact us **before** publishing its value.
-Only `main` is supported.
+The `main` branch only. There is no backporting: the repository is small and
+updates as a whole.

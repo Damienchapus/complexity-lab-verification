@@ -1,51 +1,62 @@
-# Journal des versions
+# Changelog
 
-Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
-Versionnage sémantique.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Semantic versioning.
 
-## [Non publié]
+## [Unreleased]
 
-### Ajouté
-- `CITATION.cff` : le dépôt est citable, avec l'ORCID de l'auteur.
-- Intégration continue (`.github/workflows/tests.yml`) : les 27 tests sur
-  Python 3.11, 3.12 et 3.13, plus les trois commandes de démonstration du
-  README, à chaque poussée et chaque lundi.
-- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, ce journal.
-- `docs/ARCHITECTURE.md` : ce que fait chaque module et pourquoi il existe.
-- Modèles de tickets, dont « Un chiffre est faux ».
+### Changed
+- **The documents are now in English** (README, CONTRIBUTING, SECURITY,
+  CODE_OF_CONDUCT, this changelog), with a French summary kept at the end of the
+  README. A research repository is read in English, and the link to the
+  laboratory — [complexity-lab.org](https://complexity-lab.org) — now appears at
+  the top of every document. Identifiers and in-code comments stay in French:
+  renaming them would move the syntactic provenance fingerprints already sealed
+  in the chain.
+- The association is described as **filed** with the prefecture on 28 November
+  2026 **with registration pending**, not as "registered": the receipt has not
+  arrived yet, and a status one does not hold is not a status one claims.
 
-### Déplacé
-- `AUDIT-AVANT-PUBLICATION.md` → `docs/AUDIT-AVANT-PUBLICATION.md`, avec une
-  note de mise à jour : il décrivait l'état « rien n'est publié », qui n'est
-  plus vrai depuis le 28/11/2026.
+### Added
+- `CITATION.cff`: the repository is citable, with the author's ORCID.
+- Continuous integration (`.github/workflows/tests.yml`): the 27 tests on
+  Python 3.11, 3.12 and 3.13, plus the three demonstration commands from the
+  README, on every push and every Monday.
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, this changelog.
+- `docs/ARCHITECTURE.md`: what each module does, and why it exists.
+- Issue templates, including "A figure is wrong".
+
+### Moved
+- `AUDIT-AVANT-PUBLICATION.md` → `docs/AUDIT-AVANT-PUBLICATION.md`, with an
+  update note: it described the state "nothing is published", which has not been
+  true since 28 November 2026.
 
 ## [1.0.0] — 2026-11-28
 
-Première publication. Couche de vérifiabilité extraite d'un laboratoire de
-recherche, sans aucune donnée ni domaine applicatif.
+First release. The verifiability layer extracted from a research laboratory,
+with no data and no application domain whatsoever.
 
-### Contenu
-- **Registre d'affirmations recalculables** (`core/ledger.py`) sur chaîne
-  SHA-256 : chaque chiffre publié porte la recette qui le recalcule, et un
-  chiffre sans recette est compté comme dette plutôt qu'effacé.
-- **Chien de garde** (`outils/chien_de_garde.py`) : re-dérive tous les chiffres
-  déclarés depuis les données brutes, signale les écarts, et inscrit son passage
-  dans la chaîne.
-- **Pré-enregistrement scellé** (`outils/preenregistrer.py`) : la prédiction
-  entre dans la chaîne avant le calcul ; le vérificateur refuse de sceller quand
-  aucune grandeur n'est mesurable.
-- **Empreinte de provenance** (`core/provenance.py`) : ciblée et syntaxique, elle
-  bouge quand un seuil bouge, pas quand un commentaire est ajouté.
-- **Kit de réfutation** (`outils/refutation.py`) : sept objections, un contrôle
-  exécuté pour chacune, la septième déclarée sans réponse possible — un test
-  échoue si le dossier prétend y répondre.
-- **Antériorité** (`outils/anteriorite.py`) et **ancrage Bitcoin**
-  (`outils/ancrer_bitcoin.py`, OpenTimestamps) : le seul fichier du paquet qui
-  sorte sur le réseau, et il n'envoie que 32 octets de hachage.
-- **Vérification d'intégrité** (`verify_chain.py`) : verdict INTACTE / CASSÉE et
-  certificat HMAC-SHA256.
-- Jeu de démonstration fabriqué (`demo/`) et 27 tests.
+### Contents
+- **Ledger of recomputable claims** (`core/ledger.py`) on a SHA-256 chain: every
+  published figure carries the recipe that recomputes it, and a figure with no
+  recipe is counted as debt rather than deleted.
+- **Watchdog** (`outils/chien_de_garde.py`): re-derives every declared figure
+  from the raw data, reports the gaps, and records its pass in the chain.
+- **Sealed pre-registration** (`outils/preenregistrer.py`): the prediction enters
+  the chain before the computation; the verifier refuses to seal when no quantity
+  is measurable.
+- **Provenance fingerprint** (`core/provenance.py`): targeted and syntactic, it
+  moves when a threshold moves, not when a comment is added.
+- **Refutation kit** (`outils/refutation.py`): seven objections, a check executed
+  for each, the seventh declared unanswerable — a test fails if the dossier
+  pretends to answer it.
+- **Priority** (`outils/anteriorite.py`) and **Bitcoin anchoring**
+  (`outils/ancrer_bitcoin.py`, OpenTimestamps): the only file in the package that
+  reaches the network, and it sends only 32 bytes of hash.
+- **Integrity check** (`verify_chain.py`): INTACT / BROKEN verdict and an
+  HMAC-SHA256 certificate.
+- A fabricated demonstration dataset (`demo/`) and 27 tests.
 
-### Non inclus, volontairement
-Aucune donnée, aucun domaine applicatif, aucun résultat scientifique, aucun
-secret, aucune interface. Les raisons sont détaillées dans le README.
+### Deliberately not included
+No data, no application domain, no scientific result, no secrets, no interface.
+The reasons are detailed in the README.

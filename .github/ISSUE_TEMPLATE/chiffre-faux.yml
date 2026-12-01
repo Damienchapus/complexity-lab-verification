@@ -1,28 +1,30 @@
-name: "Un chiffre est faux / A figure is wrong"
-description: "Le contrôle a laissé passer un écart, ou un chiffre publié ne se recalcule pas."
-title: "[Chiffre faux] "
+name: "A figure is wrong"
+description: "A check let a discrepancy through, or a published figure does not recompute."
+title: "[Wrong figure] "
 labels: ["chiffre-faux", "priorité"]
 body:
   - type: markdown
     attributes:
       value: |
-        **C'est le ticket le plus utile de ce dépôt.** Un vérificateur qui n'est
-        jamais pris en défaut n'a jamais été éprouvé — merci d'avoir cherché.
+        **This is the most valuable issue in this repository.** A verifier that is
+        never caught out has never been tested — thank you for looking.
 
-        *This is the most valuable issue type here. Answer in English if you prefer.*
+        The laboratory and its published figures: https://complexity-lab.org
+
+        *Répondez en français si vous préférez.*
 
   - type: input
     id: affirmation
     attributes:
-      label: Quelle affirmation / Which claim
-      description: "Son identifiant dans `demo/affirmations.json`, ou la phrase publiée."
+      label: Which claim
+      description: "Its identifier in `demo/affirmations.json`, or the published sentence."
     validations:
       required: true
 
   - type: textarea
     id: commande
     attributes:
-      label: La commande lancée / The command you ran
+      label: The command you ran
       render: shell
     validations:
       required: true
@@ -30,15 +32,15 @@ body:
   - type: textarea
     id: attendu
     attributes:
-      label: Ce que vous attendiez / Expected
+      label: What you expected
     validations:
       required: true
 
   - type: textarea
     id: obtenu
     attributes:
-      label: Ce que vous avez obtenu / Got
-      description: "Collez la sortie telle quelle."
+      label: What you got
+      description: "Paste the output as it is."
       render: text
     validations:
       required: true
@@ -46,7 +48,7 @@ body:
   - type: input
     id: python
     attributes:
-      label: Version de Python et système / Python version and OS
+      label: Python version and OS
       placeholder: "3.12.4 — Ubuntu 24.04"
     validations:
       required: true
@@ -54,8 +56,8 @@ body:
   - type: checkboxes
     id: controles
     attributes:
-      label: Avant d'envoyer
+      label: Before you send
       options:
-        - label: "`python -m pytest tests -q` a été lancé et son résultat est indiqué ci-dessus s'il échoue."
-        - label: "Le ticket ne contient aucune clé, aucun jeton, aucun mot de passe."
+        - label: "`python -m pytest tests -q` was run, and its result is stated above if it fails."
+        - label: "This issue contains no key, no token and no password."
           required: true

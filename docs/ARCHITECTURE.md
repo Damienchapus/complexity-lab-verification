@@ -1,199 +1,204 @@
 # Architecture
 
-*3 279 lignes de Python, deux dépendances, aucun service. Ce document dit ce que
-fait chaque fichier, et surtout **pourquoi il existe** — c'est-à-dire quel
-défaut réel il empêche.*
+*3,279 lines of Python, two dependencies, no service. This document says what
+each file does, and above all **why it exists** — that is, which real defect it
+prevents.*
+
+> 🔬 The laboratory, online: **[complexity-lab.org](https://complexity-lab.org)**
 
 ---
 
-## Vue d'ensemble
+## Overview
 
 ```
-                     données brutes (demo/mesures-brutes.csv)
+                     raw data (demo/mesures-brutes.csv)
                                     │
                                     ▼
-      affirmations.json  ──▶  recettes/<module>.py  ──▶  valeur recalculée
-      (texte publié,              (refait le calcul)             │
-       valeur, tolérance,                                        │
-       recette, source)                                          ▼
-              │                                        écart ? ──▶ signalé
+      affirmations.json  ──▶  recettes/<module>.py  ──▶  recomputed value
+      (published text,            (redoes the computation)        │
+       value, tolerance,                                          │
+       recipe, source)                                            ▼
+              │                                        gap? ──▶ reported
               └──────────────▶  outils/chien_de_garde.py  ───────────┐
                                                                      │
-   prédiction scellée AVANT calcul                                   │
+   prediction sealed BEFORE the computation                          │
    outils/preenregistrer.py  ─────────────────────────────┐          │
                                                           ▼          ▼
-   empreinte syntaxique du code                   core/ledger.py (chaîne SHA-256)
+   syntactic fingerprint of the code             core/ledger.py (SHA-256 chain)
    core/provenance.py  ──────────────────────────────────▶   │
                                                               ├─▶ verify_chain.py
-   sept objections vérifiées                                  │     INTACTE / CASSÉE
-   outils/refutation.py  ────────────────────────────────────┤     + certificat HMAC
+   seven objections, checked                                  │     INTACT / BROKEN
+   outils/refutation.py  ────────────────────────────────────┤     + HMAC certificate
                                                               │
-   scellé d'un document                                       │
+   seal of a document                                         │
    outils/anteriorite.py  ───────────────────────────────────┘
               │
               ▼
-   outils/ancrer_bitcoin.py  ──▶  OpenTimestamps  ──▶  blockchain Bitcoin
-   (seul fichier qui sort sur le réseau : 32 octets de hachage, jamais le contenu)
+   outils/ancrer_bitcoin.py  ──▶  OpenTimestamps  ──▶  Bitcoin blockchain
+   (the only file that reaches the network: 32 bytes of hash, never the content)
 ```
 
----
-
-## `core/` — la machinerie
-
-### `core/ledger.py` (349 lignes)
-
-Le registre, et la chaîne de hachage qui le rend non réécrivable. Chaque
-écriture calcule `SHA-256(contenu + empreinte du maillon précédent)` : modifier
-un maillon passé casse tous les suivants, et `verify_chain.py` le dit.
-
-**Le défaut empêché.** Un chercheur qui corrige discrètement une valeur passée,
-y compris de bonne foi, parce que « ce n'était qu'une coquille ». La chaîne ne
-l'en empêche pas : elle rend la correction visible, datée, et distincte de la
-mesure d'origine.
-
-**Ce qu'elle ne fait pas.** Elle ne vaut pas contre un tiers. Une chaîne locale
-prouve l'intégrité — son gardien ne peut plus réécrire son passé — jamais
-l'antériorité. D'où l'ancrage extérieur.
-
-### `core/provenance.py` (253 lignes)
-
-L'empreinte du code qui a produit un résultat. Elle est **ciblée** (seulement
-les fichiers qui déterminent réellement la valeur) et **syntaxique** (calculée
-sur l'arbre du code, pas sur ses octets).
-
-**Le défaut empêché — les deux à la fois.** Une empreinte sur les octets bouge
-quand on ajoute un commentaire : l'alerte se déclenche tout le temps, et on
-apprend à l'ignorer. Une empreinte trop large fait la même chose. Une empreinte
-sur le seul fichier « principal » ne bouge pas quand le seuil déplacé est dans
-un module voisin : l'alerte ne se déclenche jamais. Le compromis retenu bouge
-quand une constante ou un seuil bouge, et pas autrement.
-
-### `core/config.py` (100 lignes)
-
-Lecture de `config.yaml`. Chemins, tolérances, emplacement du registre.
+ℹ️ **Identifiers and in-code comments are in French**, as is the laboratory that
+produced them: `chien_de_garde` = watchdog, `preenregistrer` = preregister,
+`anteriorite` = priority, `recettes` = recipes, `affirmations` = claims,
+`scelles` = seals, `chaine` = chain, `maillons` = links. Renaming them would move
+the syntactic provenance fingerprints that are already sealed in the chain, so
+they stay.
 
 ---
 
-## `outils/` — les cinq gestes
+## `core/` — the machinery
 
-### `outils/chien_de_garde.py` (655 lignes) — le plus gros fichier, et c'est normal
+### `core/ledger.py` (349 lines)
 
-Il relit `affirmations.json`, **refait** chaque calcul depuis les données
-brutes, compare à la valeur publiée, et signale l'écart avec l'endroit exact où
-la phrase se trouve. Il vérifie aussi que les fichiers et les commandes cités
-dans la documentation existent et compilent. Puis il inscrit son passage dans la
-chaîne : l'historique des écarts trouvés **et corrigés** n'est pas réécrivable.
+The ledger, and the hash chain that makes it non-rewritable. Every write computes
+`SHA-256(content + fingerprint of the previous link)`: altering a past link
+breaks every following one, and `verify_chain.py` says so.
 
-**Le défaut empêché.** Le décalage silencieux. Un chiffre reste dans un document
-des mois après que le calcul dont il venait a changé. Personne ne ment ; le
-chiffre est simplement devenu faux, et rien ne le dit.
+**The defect prevented.** A researcher quietly correcting a past value, in good
+faith included, because "it was only a typo". The chain does not stop them: it
+makes the correction visible, dated, and distinct from the original measurement.
 
-**Pour le voir échouer**, ce qui est le plus instructif : changez `1.854` en
-`9.9` dans `demo/affirmations.json` et relancez.
+**What it does not do.** It does not hold against a third party. A local chain
+proves integrity — its keeper can no longer rewrite their own past — never
+priority. Hence the external anchor.
 
-### `outils/preenregistrer.py` (503 lignes)
+### `core/provenance.py` (253 lines)
 
-Scelle une prédiction dans la chaîne **avant** le calcul, avec l'empreinte du
-code du moment. Le verdict arrive après, et se présente comme **partiel** si une
-grandeur n'a pas pu être mesurée.
+The fingerprint of the code that produced a result. It is **targeted** (only the
+files that actually determine the value) and **syntactic** (computed on the
+syntax tree of the code, not on its bytes).
 
-**Le défaut empêché — deux défauts.** L'explication trouvée après coup : on
-mesure, puis on décide ce qui comptait comme succès. Et l'absence déguisée en
-résultat : le vérificateur **refuse de sceller** un verdict quand aucune
-grandeur n'est mesurable, parce qu'une absence de mesure n'est pas un zéro sur
-zéro.
+**The defect prevented — both at once.** A fingerprint over the bytes moves when
+a comment is added: the alert fires all the time, and one learns to ignore it. A
+fingerprint that is too broad does the same. A fingerprint over the single "main"
+file does not move when the threshold that moved lives in a neighbouring module:
+the alert never fires. The compromise kept here moves when a constant or a
+threshold moves, and not otherwise.
 
-### `outils/refutation.py` (341 lignes)
+### `core/config.py` (100 lines)
 
-Les sept objections qu'une équipe sérieuse formulera, et pour chacune un
-contrôle qui **s'exécute**. La septième — « votre modèle n'est pas le réel » —
-est déclarée **sans réponse possible**, et un test échoue si le dossier prétend
-y répondre.
-
-**Le défaut empêché.** Le dossier de défense qui fabrique de l'assurance : sept
-objections, sept réponses, donc tout va bien. Une objection à laquelle on ne
-peut pas répondre doit rester sans réponse dans le dossier.
-
-### `outils/anteriorite.py` (203 lignes)
-
-Scelle un document dans la chaîne et dit **exactement ce que cela ne prouve
-pas**. Cette dernière partie n'est pas de la modestie : sans elle, un scellé
-local se lit comme une preuve opposable, ce qu'il n'est pas.
-
-### `outils/ancrer_bitcoin.py` (312 lignes)
-
-Ancre une empreinte via OpenTimestamps. **Seul fichier du paquet qui sorte sur
-le réseau.** Il ne part jamais seul — il faut l'appeler explicitement — et il
-n'envoie que 32 octets de hachage, jamais le contenu.
-
-C'est ce qui transforme l'intégrité (qui vaut contre soi) en antériorité (qui
-vaut contre un tiers). L'attestation complète demande quelques heures : le temps
-que la transaction soit confirmée.
+Reads `config.yaml`. Paths, tolerances, location of the ledger.
 
 ---
 
-## `verify_chain.py` (44 lignes)
+## `outils/` — the five gestures
+
+### `outils/chien_de_garde.py` (655 lines) — the biggest file, and rightly so
+
+It re-reads `affirmations.json`, **redoes** each computation from the raw data,
+compares against the published value, and reports the gap together with the exact
+place where the sentence sits. It also checks that the files and the commands
+cited in the documentation exist and compile. Then it records its pass in the
+chain: the history of gaps found **and fixed** is not rewritable.
+
+**The defect prevented.** Silent drift. A figure stays in a document for months
+after the computation it came from has changed. Nobody is lying; the figure has
+simply become false, and nothing says so.
+
+**To watch it fail**, which is the most instructive run: change `1.854` to `9.9`
+in `demo/affirmations.json` and run it again.
+
+### `outils/preenregistrer.py` (503 lines)
+
+Seals a prediction into the chain **before** the computation, with the
+fingerprint of the code as it stood. The verdict comes afterwards, and presents
+itself as **partial** if a quantity could not be measured.
+
+**The defect prevented — two defects.** The explanation found afterwards: measure
+first, then decide what counted as success. And absence dressed up as a result:
+the verifier **refuses to seal** a verdict when no quantity is measurable,
+because a missing measurement is not a zero out of zero.
+
+### `outils/refutation.py` (341 lines)
+
+The seven objections a serious team will raise, and for each one a check that
+**executes**. The seventh — "your model is not reality" — is declared
+**unanswerable**, and a test fails if the dossier pretends to answer it.
+
+**The defect prevented.** The defence file that manufactures confidence: seven
+objections, seven answers, therefore all is well. An objection that cannot be
+answered must stay unanswered in the dossier.
+
+### `outils/anteriorite.py` (203 lines)
+
+Seals a document into the chain and states **exactly what that does not prove**.
+That last part is not modesty: without it, a local seal reads as an opposable
+proof, which it is not.
+
+### `outils/ancrer_bitcoin.py` (312 lines)
+
+Anchors a fingerprint through OpenTimestamps. **The only file in the package that
+reaches the network.** It never goes out on its own — it has to be called
+explicitly — and it sends only 32 bytes of hash, never the content.
+
+This is what turns integrity (which holds against oneself) into priority (which
+holds against a third party). The full attestation takes a few hours: the time
+for the transaction to be confirmed.
+
+---
+
+## `verify_chain.py` (44 lines)
 
 ```bash
 python verify_chain.py --certificat
 ```
 
-Verdict **INTACTE / CASSÉE**, hash de tête, et un certificat JSON signé en
-HMAC-SHA256 avec une clé locale (`data/secret.key`, créée au premier appel,
-exclue par `.gitignore`).
+Verdict **INTACT / BROKEN**, head hash, and a JSON certificate signed with
+HMAC-SHA256 using a local key (`data/secret.key`, created on first call, excluded
+by `.gitignore`).
 
-⚠️ La clé est locale. Le certificat atteste « ce registre vient de cette
-installation et n'a pas été réécrit », rien d'autre.
+⚠️ The key is local. The certificate attests "this ledger comes from this
+installation and has not been rewritten", nothing more.
 
 ---
 
-## `recettes/` — le point d'extension
+## `recettes/` — the extension point
 
-Une recette est une fonction `f(cfg, *args) -> float | None` dans un module de
-`recettes/`, appelée par la déclaration `calcul:<module>:<fonction>`.
-`recettes/demo.py` (197 lignes) en montre cinq.
+A recipe is a function `f(cfg, *args) -> float | None` in a module under
+`recettes/`, called through the declaration `calcul:<module>:<function>`.
+`recettes/demo.py` (197 lines) shows five of them.
 
-Les autres familles livrées, qui ne demandent pas de code :
-`chaine:ok`, `compteur:<table>`, `maillons:<type>`, `scelles:<grandeur>`,
-`tests:pytest`.
+The other families shipped, which require no code: `chaine:ok`,
+`compteur:<table>`, `maillons:<type>`, `scelles:<quantity>`, `tests:pytest`.
 
-**Les deux règles qui portent tout le dispositif :**
+**The two rules that carry the whole device:**
 
-1. Une recette **refait** le calcul depuis les données brutes. Elle ne relit
-   jamais un résumé déjà écrit — sinon elle vérifie que la copie est fidèle à
-   la copie, ce qui est toujours vrai et ne mesure rien.
-2. Une recette qui n'a **rien** à mesurer rend `None`, **jamais zéro**. Zéro est
-   une valeur plausible pour un compte : une recette cassée qui rend zéro se
-   publie comme une mesure.
+1. A recipe **redoes** the computation from the raw data. It never re-reads a
+   summary that has already been written — otherwise it is checking that a copy
+   is faithful to a copy, which is always true and measures nothing.
+2. A recipe with **nothing** to measure returns `None`, **never zero**. Zero is a
+   plausible value for a count: a broken recipe that returns zero gets published
+   as a measurement.
 
 ---
 
 ## `tests/` — 27 tests
 
-`test_chaine.py` (92 lignes) éprouve la chaîne : un maillon modifié doit casser
-la vérification. `test_verification.py` (228 lignes) éprouve les règles
-ci-dessus — dont celle qui fait échouer la suite si le kit de réfutation
-prétend répondre à la septième objection.
+`test_chaine.py` (92 lines) exercises the chain: an altered link must break the
+verification. `test_verification.py` (228 lines) exercises the rules above —
+including the one that fails the suite if the refutation kit pretends to answer
+the seventh objection.
 
-Ils tournent en moins d'une seconde, sans réseau, sans service.
-
----
-
-## `demo/` — un jeu fabriqué, et ce qu'il ne faut pas en conclure
-
-`demo/resultats.json` décrit un effet **écrit en dur dans son propre
-fabricant**. Le lire comme une découverte serait exactement la faute que ce
-paquet sert à empêcher. Il est là pour que la machinerie tourne chez vous en une
-minute, et pour rien d'autre.
+They run in under a second, with no network and no service.
 
 ---
 
-## Ce que l'architecture ne peut pas faire
+## `demo/` — a fabricated dataset, and what must not be concluded from it
 
-Aucun de ces modules n'attrape une interprétation fausse d'un chiffre juste, un
-raisonnement bancal, ou une conclusion trop large tirée d'une mesure correcte.
-Pour ceux-là il n'existe pas d'automate : il faut relire.
+`demo/resultats.json` describes an effect **hard-coded in its own generator**.
+Reading it as a discovery would be exactly the mistake this package exists to
+prevent. It is there so that the machinery runs on your machine in a minute, and
+for nothing else.
 
-Et aucun composant n'est nouveau pris isolément — registre en chaîne de hachage,
-pré-enregistrement, horodatage public, empreinte de code sont tous établis. Ce
-qui est offert ici est l'**assemblage**, réalisé et exécutable.
+---
+
+## What the architecture cannot do
+
+None of these modules catches a false interpretation of a correct figure, shaky
+reasoning, or a conclusion drawn too broadly from a sound measurement. For those,
+no automaton exists: someone has to read.
+
+And no component is novel taken alone — hash-chained ledgers, pre-registration,
+public timestamping and code fingerprinting are all established. What is offered
+here is the **assembly**, built and runnable.

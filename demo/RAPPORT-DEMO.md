@@ -1,60 +1,60 @@
-# Le jeu de démonstration — et pourquoi il est faux exprès
+# The demonstration dataset — and why it is wrong on purpose
 
-> ⚠️ **TOUT CE QUI EST ÉCRIT ICI PORTE SUR DES DONNÉES FABRIQUÉES.**
-> Aucun chiffre de cette page ne dit quoi que ce soit du monde. Ce jeu existe
-> pour une seule raison : que les commandes de ce paquet tournent chez vous,
-> sans aucune donnée réelle, et qu'on puisse voir le dispositif réussir **et**
-> échouer.
+> ⚠️ **EVERYTHING WRITTEN HERE IS ABOUT FABRICATED DATA.**
+> No figure on this page says anything about the world. This dataset exists for
+> one reason: so that the commands in this package run on your machine, with no
+> real data whatsoever, and so that the device can be seen to succeed **and** to
+> fail.
 
-## Le jeu
+## The dataset
 
-`demo/mesures-brutes.csv` : 24 sujets, 3 réglages par sujet, deux « méthodes »
-notées sur les mêmes sujets (`methode_a` et `temoin`). Soit 144 lignes de
-mesure pour 24 sujets — et cette différence est le sujet de l'objection ③.
+`demo/mesures-brutes.csv`: 24 subjects, 3 settings per subject, two "methods"
+scored on the same subjects (`methode_a` and `temoin`, the control). That makes
+144 measurement rows for 24 subjects — and that difference is the subject of
+objection ③.
 
-Le fichier n'est pas livré « tel quel » : il est **produit par une graine
-publiée** (`20261128`) dans `recettes/demo.py`. N'importe qui peut le
-refabriquer et comparer les empreintes.
+The file is not shipped "as is": it is **produced from a published seed**
+(`20261128`) in `recettes/demo.py`. Anyone can rebuild it and compare the
+fingerprints.
 
-## Le résultat
+## The result
 
-`methode_a` dépasse le témoin de **1,85 point** en moyenne, par sujet.
+`methode_a` beats the control by **1.85 points** on average, per subject.
 
-Ce n'est pas une découverte : le fabricant du jeu ajoute 2,0 point à
-`methode_a`, ligne 60 de `recettes/demo.py`. L'écart mesuré n'est pas
-exactement 2,0 parce que le bruit et les 24 sujets ne le permettent pas — et
-c'est justement ce que le pré-enregistrement de démonstration prédit, avec sa
-tolérance.
+This is not a discovery: the dataset generator adds 2.0 points to `methode_a`, on
+line 60 of `recettes/demo.py`. The measured gap is not exactly 2.0 because the
+noise and the 24 subjects do not allow it — and that is precisely what the
+demonstration pre-registration predicts, with its tolerance.
 
-## L'unité statistique
+## The statistical unit
 
-Un sujet est vu à trois réglages, deux méthodes : six lignes. Le moyennage se
-fait **par sujet**, jamais par ligne. Compter les 144 lignes comme 144
-observations indépendantes donnerait la même valeur centrale et une fourchette
-bien plus serrée : de la certitude fabriquée.
+A subject is seen at three settings, two methods: six rows. The averaging is done
+**per subject**, never per row. Counting the 144 rows as 144 independent
+observations would give the same central value and a far tighter interval:
+manufactured certainty.
 
-📏 *Un même sujet revu à trois réglages reste un sujet.*
+📏 *The same subject seen again at three settings is still one subject.*
 
-## Le témoin
+## The control
 
-Le même calcul, étiquettes de méthode mélangées **à l'intérieur de chaque
-sujet** : il rend −0,34 point. Il ne gagne pas, donc la mesure ne fabrique pas
-d'écart à partir de rien.
+The same computation, with the method labels shuffled **inside each subject**:
+it returns −0.34 points. It does not win, so the measurement is not manufacturing
+a gap out of nothing.
 
-Le garde-fou qui le surveille a **un seul côté** (`"sens": "max"`) : il
-interdit au témoin de gagner, et ne lui reproche pas de perdre. Une tolérance
-symétrique l'aurait fait échouer pour avoir trop bien marché — c'est un défaut
-réel, trouvé sur un scellé du laboratoire d'origine, et le test
-`test_un_garde_fou_a_un_seul_cote` le garde fermé.
+The guardrail that watches it has **a single side** (`"sens": "max"`): it forbids
+the control from winning, and does not hold it against the control for losing. A
+symmetric tolerance would have failed it for working too well — a real defect,
+found on a seal of the original laboratory, and the test
+`test_un_garde_fou_a_un_seul_cote` keeps that door shut.
 
-## Refabrication
+## Rebuilding
 
-`calcul:demo:refabricable` refabrique le jeu depuis sa graine et compare les
-empreintes SHA-256. S'il rend 1, le fichier sur le disque est l'unique produit
-de sa recette : il n'a pas pu être choisi parmi plusieurs tirages.
+`calcul:demo:refabricable` rebuilds the dataset from its seed and compares the
+SHA-256 fingerprints. If it returns 1, the file on disk is the unique product of
+its recipe: it cannot have been picked from among several draws.
 
-## Ce que cette démonstration NE montre pas
+## What this demonstration does NOT show
 
-- aucune méthode qui marche : `methode_a` n'existe pas ;
-- aucune mesure de quoi que ce soit de réel ;
-- aucune des données du laboratoire dont ce paquet est extrait.
+- no method that works: `methode_a` does not exist;
+- no measurement of anything real;
+- none of the data of the laboratory this package is extracted from.

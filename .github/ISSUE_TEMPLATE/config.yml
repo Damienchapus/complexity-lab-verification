@@ -1,8 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Faille de sécurité
-    url: https://github.com/Damienchapus/complexity-lab-verification/blob/main/SECURITY.md
-    about: "Ne pas ouvrir de ticket public — écrire à contact@complexity-lab.org."
-  - name: Le laboratoire et ses résultats
+  - name: The laboratory and its results
     url: https://complexity-lab.org
-    about: "Le registre scellé, les démentis publiés, et la commande qui recalcule chaque chiffre."
+    about: "The sealed ledger, the published refutations, and the command that recomputes every figure."
+  - name: Contribute to the protocol
+    url: https://complexity-lab.org/contribuer.html
+    about: "The open contribution desk of Complexity Lab: pick a unit, deposit your measurement with its recipe."
+  - name: Security vulnerability
+    url: https://github.com/Damienchapus/complexity-lab-verification/blob/main/SECURITY.md
+    about: "Do not open a public issue — write to contact@complexity-lab.org."
