@@ -24,12 +24,52 @@ Licence: Apache 2.0 ([`LICENSE`](LICENSE)) · rights held by **Horizon Builder**
 ([`NOTICE`](NOTICE)) · research carried out by the **Complexity Lab**
 association.
 
-**Straight to the point:** [the five mechanisms](#the-five-mechanisms-and-what-each-one-prevents)
+**Straight to the point:** [sixty seconds](#sixty-seconds)
+· [the five mechanisms](#the-five-mechanisms-and-what-each-one-prevents)
 · [install](#install)
 · [the three demo commands](#the-three-demo-commands)
 · [detailed architecture](docs/ARCHITECTURE.md)
 · [what this package does not contain](#-what-this-package-does-not-contain-and-why)
 · [en français](#en-français--la-couche-de-vérification)
+
+---
+
+## Sixty seconds
+
+No dependencies, no account, no network. Clone it and ask the laboratory
+whether it is still telling the truth:
+
+```bash
+git clone https://github.com/Damienchapus/complexity-lab-verification && cd complexity-lab-verification
+python outils/chien_de_garde.py        # re-derive every published figure
+```
+
+```
+CHIEN DE GARDE — contrôle des affirmations publiées
+
+✅ Cohérence interne            1 contrôle(s), 0 écart(s), 0 non vérifiable(s)
+✅ Fichiers cités              11 contrôle(s), 0 écart(s), 0 non vérifiable(s)
+✅ Commandes citées             4 contrôle(s), 0 écart(s), 0 non vérifiable(s)
+✅ Affirmations chiffrées       7 contrôle(s), 0 écart(s), 0 non vérifiable(s)
+✅ Couverture des chiffres      2 contrôle(s), 0 écart(s), 0 non vérifiable(s)
+
+25 contrôles en 2 s · 0 écart(s) · journal : data/rapports/journal-verite.jsonl
+```
+
+Read: *internal consistency · cited files · cited commands · numerical claims ·
+coverage of the figures* — **25 checks in 2 s, 0 discrepancy**, and the pass is
+appended to the chain, so the history of gaps found **and fixed** cannot be
+rewritten afterwards.
+
+Now **make it fail**, which is the run worth doing: change `1.854` to `9.9` in
+[`demo/affirmations.json`](demo/affirmations.json) and run it again. It names
+what is published, what it recomputed, and the gap between the two.
+
+> **Why does the tool answer in French?** Because its source code is what the
+> sealed chain fingerprints. Renaming a function — or rewording a message — would
+> change those fingerprints and make every seal published earlier unverifiable.
+> The documentation is in English; the machinery keeps the exact form that was
+> sealed. That constraint is the property this package is about.
 
 ---
 
