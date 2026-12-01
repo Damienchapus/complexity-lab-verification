@@ -5,6 +5,10 @@ Semantic versioning.
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-01
+
+The documents speak the language of the people who read them, and the first screen now shows a run instead of describing one.
+
 ### Changed
 - **The documents are now in English** (README, CONTRIBUTING, SECURITY,
   CODE_OF_CONDUCT, this changelog), with a French summary kept at the end of the
@@ -25,6 +29,10 @@ Semantic versioning.
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, this changelog.
 - `docs/ARCHITECTURE.md`: what each module does, and why it exists.
 - Issue templates, including "A figure is wrong".
+
+- The README opens on a **sixty-second run**: clone, one command, the real
+  output, then the run that fails on purpose. It also states why the tool
+  answers in French — its source is what the chain fingerprints.
 
 ### Moved
 - `AUDIT-AVANT-PUBLICATION.md` → `docs/AUDIT-AVANT-PUBLICATION.md`, with an
