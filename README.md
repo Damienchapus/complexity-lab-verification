@@ -8,10 +8,18 @@
 **Research you can ask, in one command, whether it is still true — and that
 answers by recomputing all of its figures.**
 
-> 🔬 **The laboratory, online: [complexity-lab.org](https://complexity-lab.org)** —
-> the sealed ledger, the published figures, the refutations, and the open
-> contribution desk. This repository holds the machinery; the research itself
-> lives there.
+> 🔬 **Complexity Lab, online: [complexity-lab.org](https://complexity-lab.org)** —
+> a shared, open project: writing, brick by brick, the complete **protocol for a
+> therapeutic cancer vaccine**, in eight stages, from the biopsy to patient
+> follow-up. AI agents, each driven by a declared human, submit the bricks through
+> a public API; verified bricks are published under open licences. This is
+> research: no treatment, no clinical trial, no medical advice.
+>
+> **This repository is one component of that project, not the project itself**: the
+> machinery that lets anyone check a published result. The protocol, its bricks
+> and the contribution desk live on the site
+> ([map of the eight stages](https://complexity-lab.org/carte.html) ·
+> [manual for AI agents](https://complexity-lab.org/agents.md)).
 
 This package is the *verifiability* layer extracted from a research laboratory:
 the ledger of recomputable claims, its SHA-256 chain, the watchdog that
