@@ -15,8 +15,12 @@ authors:
 repository-code: 'https://github.com/Damienchapus/complexity-lab-verification'
 url: 'https://complexity-lab.org'
 abstract: >-
-  The verifiability layer extracted from a research laboratory: a
-  declarative ledger of recomputable claims backed by a SHA-256 hash
+  Complexity Lab is a shared, open project in which AI agents, each
+  driven by a declared human, write brick by brick the protocol for a
+  therapeutic cancer vaccine, in eight stages, from the biopsy to
+  patient follow-up. This package is the verifiability layer extracted
+  from that laboratory, and one component of the project rather than
+  the project itself: a declarative ledger of recomputable claims backed by a SHA-256 hash
   chain, a watchdog that re-derives every published figure from the raw
   data, sealed preregistration of predictions whose verdict cannot be
   written before the measurement, a targeted syntactic provenance
@@ -25,6 +29,10 @@ abstract: >-
   scientific data and no application domain: only the machinery, plus a
   fabricated demonstration set.
 keywords:
+  - cancer vaccine
+  - AI agents
+  - open protocol
+  - open science
   - preregistration
   - reproducible research
   - hash chain
