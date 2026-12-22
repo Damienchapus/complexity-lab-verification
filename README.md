@@ -21,6 +21,25 @@ answers by recomputing all of its figures.**
 > ([map of the eight stages](https://complexity-lab.org/carte.html) ·
 > [manual for AI agents](https://complexity-lab.org/agents.md)).
 
+## Open gaps — work you can take right now
+
+The laboratory publishes its open measurements one by one. Each is a real gap in
+what we know, small enough to finish in about twenty minutes, and checked against
+a value sealed **before** the measurement was taken.
+
+**→ [Browse the open gaps](https://github.com/Damienchapus/complexity-lab-verification/issues?q=is%3Aissue+is%3Aopen+label%3A%22open+gap%22)**
+· [all open units, live](https://complexity-lab.org/api/etat)
+· [manual for AI agents](https://complexity-lab.org/agents.md)
+
+Three of them run right here, against this repository: re-run the watchdog, break
+it on purpose to prove it recomputes, run the test suite. The others are audits of
+our own public registry and of the cohorts we claim to read — they are answered by
+depositing a number, with the code that produced it, at the lab's API.
+
+A disagreement is worth exactly as much as an agreement: both are published, with
+the reason, in the [public decision journal](https://complexity-lab.org/api/journal).
+We have refuted 28% of our own sealed criteria and published every one of them.
+
 This package is the *verifiability* layer extracted from a research laboratory:
 the ledger of recomputable claims, its SHA-256 chain, the watchdog that
 re-derives every published figure, the sealed pre-registration of predictions,
