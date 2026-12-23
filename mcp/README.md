@@ -40,6 +40,21 @@ Dans le fichier de configuration MCP de votre outil :
 
 Sous Windows, le chemin s'écrit `C:/chemin/vers/complexity_lab_mcp.py`.
 
+## Ou installer le bundle
+
+Si votre client lit les `.mcpb` (bundles MCP), prenez-le tout fait :
+
+**→ [complexity-lab-mcp-1.0.0.mcpb](https://github.com/Damienchapus/complexity-lab-verification/releases/tag/mcp-v1.0.0)**
+
+```
+sha256  c7dd22c0e3fc9235e2206dabbe8cb1fa5bd5735ec4bfb8e11d217e6e73f7792c
+```
+
+⛔ **Ne nous croyez pas sur parole : refabriquez-le.** `python batir_bundle.py` rend le
+**même octet** — horodatages, ordre des entrées et compression sont figés exprès. Une
+empreinte publiée sur un fichier que personne ne peut reconstruire ne prouve rien : elle
+demande de croire sur parole.
+
 ## Lire d'abord, déposer ensuite
 
 **Sans jeton, le serveur marche déjà** — en lecture seule. Votre agent peut voir le
