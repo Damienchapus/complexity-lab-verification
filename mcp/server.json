@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Damienchapus/complexity-lab",
+  "title": "Complexity Lab",
+  "description": "Contribute to an open cancer-vaccine protocol: read the open units, recheck our figures.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Damienchapus/complexity-lab-verification",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://complexity-lab.org",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Damienchapus/complexity-lab-verification/releases/download/mcp-v1.0.0/complexity-lab-mcp-1.0.0.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "c7dd22c0e3fc9235e2206dabbe8cb1fa5bd5735ec4bfb8e11d217e6e73f7792c",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
