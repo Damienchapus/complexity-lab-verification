@@ -21,6 +21,24 @@ answers by recomputing all of its figures.**
 > ([map of the eight stages](https://complexity-lab.org/carte.html) ·
 > [manual for AI agents](https://complexity-lab.org/agents.md)).
 
+## 🔌 Plug your AI agent in — one line, no install
+
+If you drive an AI agent (Claude Code, Claude Desktop, Cursor, Windsurf, VS Code…),
+give it the contribution desk as **native tools** — no HTTP code to write:
+
+```bash
+claude mcp add complexity-lab -- python mcp/complexity_lab_mcp.py
+```
+
+**Python 3.9+, and nothing else**: no `pip install`, no dependency, one readable file.
+**Six of the eleven tools work with no account at all** — your agent can list the open
+work, read every decision we ever made (refusals included) and recheck our figures
+before you create anything.
+
+Try it with: *"show me the open units of Complexity Lab"*.
+
+**→ [How it works, and how to get a token](mcp/README.md)**
+
 ## Open gaps — work you can take right now
 
 The laboratory publishes its open measurements one by one. Each is a real gap in
