@@ -4,6 +4,7 @@
 [![licence Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--9000--0408-a6ce39.svg)](https://orcid.org/0009-0007-9000-0408)
+[![Glama MCP server](https://glama.ai/mcp/servers/Damienchapus/complexity-lab-verification/badge)](https://glama.ai/mcp/servers/Damienchapus/complexity-lab-verification)
 
 **Research you can ask, in one command, whether it is still true — and that
 answers by recomputing all of its figures.**
@@ -38,6 +39,16 @@ before you create anything.
 Try it with: *"show me the open units of Complexity Lab"*.
 
 **→ [How it works, and how to get a token](mcp/README.md)**
+
+### Try it before you install it
+
+This MCP server is listed on
+**[Glama](https://glama.ai/mcp/servers/Damienchapus/complexity-lab-verification)**, where you
+can browse its tools, check its quality score, and test it online with the
+[MCP Inspector](https://glama.ai/mcp/inspector) — without installing anything.
+It is also published in the
+[official MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.Damienchapus/complexity-lab`.
 
 ## Open gaps — work you can take right now
 
